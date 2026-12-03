@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review MedLinks Aesthetics</title>
+<meta name="description" content="Rate your visit to MedLinks Aesthetics on Google.">
+<meta name="theme-color" content="#1f2a2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>">
+<style>
+  :root {
+    --bg: #f6f3ee; --card: #ffffff; --ink: #1f2a2e; --muted: #6b7478;
+    --line: #e6e1d8; --accent: #b08a5a; --star: #f5b301; --star-off: #d9d4cb;
+    --btn: #1f2a2e; --btn-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617; --card: #1b2022; --ink: #eef1f2; --muted: #9aa3a6;
+      --line: #2b3235; --accent: #d4ad7b; --star-off: #3a4245;
+      --btn: #eef1f2; --btn-ink: #121617;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+  .card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 24px; padding: 32px 24px 24px; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,.06); }
+  .brand { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 650; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .stars { display: flex; justify-content: center; gap: 6px; margin: 8px 0 6px; }
+  .stars button { background: none; border: 0; padding: 4px; cursor: pointer; line-height: 0; }
+  .stars svg { width: 48px; height: 48px; fill: var(--star-off); transition: transform .15s, fill .15s; }
+  .stars button.on svg { fill: var(--star); }
+  .stars button:active svg { transform: scale(.88); }
+  .label { height: 22px; color: var(--muted); font-size: 14px; }
+  .more { display: none; margin-top: 16px; text-align: left; }
+  .more.show { display: block; animation: rise .25s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--ink);
+    border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+  .chip.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  textarea { width: 100%; min-height: 110px; resize: vertical; border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px; font: inherit; color: var(--ink); background: var(--bg); }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .go { width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 15px;
+    background: var(--btn); color: var(--btn-ink); font: 600 16px/1 inherit; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .go:active { transform: translateY(1px); }
+  .hint { color: var(--muted); font-size: 13px; margin: 12px 0 0; text-align: center; }
+  .skip { display: inline-block; margin-top: 18px; color: var(--muted); font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+    background: var(--ink); color: var(--card); padding: 12px 16px; border-radius: 12px;
+    font-size: 14px; transition: .25s; max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="brand">MedLinks Aesthetics</div>
+    <h1>How was your visit?</h1>
+    <p class="sub">Tap a star — it takes 10 seconds.</p>
+
+    <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+    <div class="label" id="label">&nbsp;</div>
+
+    <div class="more" id="more">
+      <div class="chips" id="chips"></div>
+      <textarea id="text" placeholder="Add a few words (optional)…"></textarea>
+      <button class="go" id="go">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Post on Google
+      </button>
+      <p class="hint" id="hint">We'll copy your text — on Google, tap the same stars and paste.</p>
+    </div>
+
+    <a class="skip" id="skip" href="#">Go straight to Google →</a>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+  const REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJSeY5aM0dDTkRtGl6MR7DpM4";
+
+  const LABELS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+  const CHIPS_HIGH = ["Great results", "Friendly staff", "Very professional", "Clean & hygienic", "Felt comfortable", "Worth it"];
+  const CHIPS_LOW  = ["Long wait", "Results not as expected", "Pricing unclear", "Needs better follow-up"];
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.94 6.1 6.71.86-4.93 4.62 1.25 6.64L12 17.48 6.03 20.72l1.25-6.64L2.35 9.46l6.71-.86z"/></svg>';
+
+  let rating = 0;
+  const picked = new Set();
+  const $ = id => document.getElementById(id);
+  const starsEl = $("stars"), textEl = $("text");
+
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.innerHTML = STAR;
+    b.setAttribute("role", "radio"); b.setAttribute("aria-label", i + " star" + (i > 1 ? "s" : ""));
+    b.onclick = () => setRating(i);
+    starsEl.appendChild(b);
+  }
+
+  function setRating(n) {
+    const tierChanged = (rating >= 4) !== (n >= 4) || rating === 0;
+    rating = n;
+    [...starsEl.children].forEach((b, i) => { b.classList.toggle("on", i < n); b.setAttribute("aria-checked", i + 1 === n); });
+    $("label").textContent = LABELS[n];
+    $("more").classList.add("show");
+    $("skip").style.display = "none";
+    if (tierChanged) renderChips(n >= 4 ? CHIPS_HIGH : CHIPS_LOW);
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+
+  function renderChips(list) {
+    picked.clear();
+    const box = $("chips"); box.innerHTML = "";
+    list.forEach(t => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.textContent = t;
+      c.onclick = () => {
+        picked.has(t) ? picked.delete(t) : picked.add(t);
+        c.classList.toggle("on");
+      };
+      box.appendChild(c);
+    });
+  }
+
+  function buildText() {
+    const typed = textEl.value.trim();
+    const chips = [...picked].join(". ");
+    return [chips && chips + ".", typed].filter(Boolean).join(" ");
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  $("go").onclick = async () => {
+    const text = buildText();
+    if (text) {
+      const ok = await copy(text);
+      toast(ok ? `Copied! Tap ${rating} ★ on Google, then paste.` : `Tap ${rating} ★ on Google to finish.`);
+    } else {
+      toast(`Tap ${rating} ★ on Google to finish.`);
+    }
+    setTimeout(() => { location.href = REVIEW_URL; }, 900);
+  };
+
+  $("skip").onclick = e => { e.preventDefault(); location.href = REVIEW_URL; };
+</script>
+</body>
+</html>
